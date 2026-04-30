@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import { useRouter } from 'next/navigation';
 
@@ -9,6 +9,9 @@ export default function WritePage() {
   const [genre, setGenre] = useState('');
   const [saving, setSaving] = useState(false);
   const [user, setUser] = useState<any>(null);
+  const [coverFile, setCoverFile] = useState<File | null>(null);
+  const [coverPreview, setCoverPreview] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -21,26 +24,103 @@ export default function WritePage() {
     getUser();
   }, []);
 
+  const handleCoverChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setCoverFile(file);
+    setCoverPreview(URL.createObjectURL(file));
+  };
+
   const handleSubmit = async () => {
     if (!title.trim()) return alert('Title required');
     setSaving(true);
     const supabase = createClient();
-    const { error } = await supabase.from('stories').insert({ title, description, genre, author_id: user.id });
+    let cover_url = null;
+
+    if (coverFile) {
+      const ext = coverFile.name.split('.').pop();
+      const path = `${user.id}/${Date.now()}.${ext}`;
+      const { error: uploadError } = await supabase.storage
+        .from('covers')
+        .upload(path, coverFile, { upsert: true });
+      if (!uploadError) {
+        const { data: urlData } = supabase.storage.from('covers').getPublicUrl(path);
+        cover_url = urlData.publicUrl;
+      }
+    }
+
+    const { error } = await supabase.from('stories').insert({
+      title, description, genre, author_id: user.id, cover_url
+    });
     setSaving(false);
     if (error) alert(error.message);
-    else { alert('Story created!'); router.push('/dashboard'); }
+    else router.push('/dashboard');
   };
 
-  const inputStyle = {width:'100%',background:'#1a1a1a',border:'1px solid #333',borderRadius:'8px',padding:'0.8rem',color:'#f0ece4',fontFamily:'Lora,serif',fontSize:'1rem',marginBottom:'1rem',boxSizing:'border-box' as const};
+  const genres = ['Fantasy','Isekai','LitRPG','Xianxia','Sci-Fi','Romance','Horror','Mystery','Action','Thriller','Fan Fiction','Historical','Comedy'];
+
+  const inputStyle = {
+    width:'100%', padding:'0.9rem 1rem',
+    background:'rgba(255,255,255,0.05)',
+    border:'1.5px solid rgba(255,255,255,0.1)',
+    borderRadius:'10px', color:'#ffffff',
+    fontFamily:'Lora, serif', fontSize:'0.95rem',
+    outline:'none', marginBottom:'1rem',
+    boxSizing:'border-box' as const,
+  };
 
   return (
-    <main style={{background:'#0a0a0a',minHeight:'100vh',color:'#f0ece4',padding:'2rem',maxWidth:'600px',margin:'0 auto'}}>
-      <h1 style={{fontFamily:'Syne,sans-serif',fontSize:'1.8rem',fontWeight:700,marginBottom:'2rem'}}>New Story</h1>
-      <input style={inputStyle} placeholder="Story title" value={title} onChange={e=>setTitle(e.target.value)} />
-      <input style={inputStyle} placeholder="Genre (e.g. Fantasy, Isekai)" value={genre} onChange={e=>setGenre(e.target.value)} />
-      <textarea style={{...inputStyle,minHeight:'150px',resize:'vertical'}} placeholder="Synopsis..." value={description} onChange={e=>setDescription(e.target.value)} />
-      <button onClick={handleSubmit} disabled={saving} style={{background:'#c0392b',color:'#fff',border:'none',borderRadius:'8px',padding:'0.8rem 2rem',fontFamily:'Syne,sans-serif',fontWeight:700,fontSize:'1rem',cursor:'pointer',width:'100%'}}>
-        {saving ? 'Saving...' : 'Create Story'}
+    <main style={{background:'#0a0a0a',minHeight:'100vh',color:'#f0ece4',padding:'2rem',maxWidth:'700px',margin:'0 auto'}}>
+      <h1 style={{fontFamily:'Syne, sans-serif',fontSize:'1.8rem',fontWeight:800,marginBottom:'0.3rem'}}>New Story</h1>
+      <p style={{fontFamily:'Syne, sans-serif',fontSize:'0.82rem',color:'#6a6460',marginBottom:'2rem'}}>Fill in the details and upload a cover to get started.</p>
+
+      <div style={{display:'flex',gap:'2rem',marginBottom:'1.5rem',flexWrap:'wrap'}}>
+        {/* Cover Upload */}
+        <div
+          onClick={() => fileRef.current?.click()}
+          style={{width:'130px',minWidth:'130px',aspectRatio:'2/3',background:'#141414',border:'2px dashed rgba(255,255,255,0.1)',borderRadius:'10px',cursor:'pointer',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',overflow:'hidden',position:'relative',transition:'border-color 0.2s'}}
+          onMouseEnter={e=>(e.currentTarget.style.borderColor='#c0392b')}
+          onMouseLeave={e=>(e.currentTarget.style.borderColor='rgba(255,255,255,0.1)')}
+        >
+          {coverPreview
+            ? <img src={coverPreview} alt="Cover" style={{width:'100%',height:'100%',objectFit:'cover'}} />
+            : <>
+                <span style={{fontSize:'2rem',marginBottom:'0.5rem'}}>📖</span>
+                <span style={{fontFamily:'Syne, sans-serif',fontSize:'0.65rem',color:'#6a6460',textAlign:'center',padding:'0 0.5rem'}}>Upload Cover</span>
+                <span style={{fontFamily:'Syne, sans-serif',fontSize:'0.58rem',color:'#444',marginTop:'0.2rem'}}>JPG/PNG/WEBP</span>
+                <span style={{fontFamily:'Syne, sans-serif',fontSize:'0.58rem',color:'#444'}}>Max 2MB</span>
+              </>
+          }
+          <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" style={{display:'none'}} onChange={handleCoverChange} />
+        </div>
+
+        {/* Basic Fields */}
+        <div style={{flex:1,minWidth:'200px'}}>
+          <input style={inputStyle} placeholder="Story title *" value={title} onChange={e=>setTitle(e.target.value)} />
+          <select
+            style={{...inputStyle, cursor:'pointer'}}
+            value={genre}
+            onChange={e=>setGenre(e.target.value)}
+          >
+            <option value="">Select genre *</option>
+            {genres.map(g=><option key={g} value={g}>{g}</option>)}
+          </select>
+        </div>
+      </div>
+
+      <textarea
+        style={{...inputStyle,minHeight:'140px',resize:'vertical'}}
+        placeholder="Synopsis — hook your readers from the first line..."
+        value={description}
+        onChange={e=>setDescription(e.target.value)}
+      />
+
+      <button
+        onClick={handleSubmit}
+        disabled={saving}
+        style={{background:'#c0392b',color:'#fff',border:'none',borderRadius:'10px',padding:'0.9rem 2rem',fontFamily:'Syne, sans-serif',fontWeight:700,fontSize:'1rem',cursor:saving?'not-allowed':'pointer',opacity:saving?0.7:1,width:'100%',transition:'all 0.2s'}}
+      >
+        {saving ? 'Creating...' : 'Create Story →'}
       </button>
     </main>
   );
