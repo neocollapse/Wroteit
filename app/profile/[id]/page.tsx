@@ -7,6 +7,11 @@ import { useParams } from 'next/navigation';
 export default function ProfilePage() {
   const params = useParams<{id:string}>();
   const [loading,setLoading]=useState(true);
+  const [own,setOwn]=useState(false);
+  const [pen,setPen]=useState('');
+  const [bio,setBio]=useState('');
+  const [message,setMessage]=useState('');
+  const [saving,setSaving]=useState(false);
   const [profile, setProfile] = useState<any>(null);
   const [stories, setStories] = useState<any[]>([]);
 
@@ -15,14 +20,27 @@ export default function ProfilePage() {
     setLoading(true);
     const load = async () => {
       const supabase = createClient();
+      const {data:{user}}=await supabase.auth.getUser();
       const { data: p } = await supabase.from('profiles').select('*').eq('id', params.id).single();
       const { data: s } = await supabase.from('stories').select('*').eq('author_id', params.id);
-      if(active){setProfile(p); setStories(s || []);setLoading(false);}
+      if(active){setProfile(p); setStories(s || []);setOwn(user?.id===params.id);setPen(p?.username??'');setBio(p?.bio??'');setLoading(false);}
     };
     void load();
     return ()=>{active=false;};
   }, [params.id]);
 
+  async function save(e:React.FormEvent){
+    e.preventDefault();if(!own||saving||!pen.trim()||pen.includes('@'))return;
+    setSaving(true);setMessage('');
+    try{
+      const db=createClient();const {data:{user}}=await db.auth.getUser();
+      if(user?.id!==params.id)throw new Error('Not authorized.');
+      const {data,error}=await db.from('profiles').update({username:pen.trim(),bio:bio.trim()}).eq('id',user.id).select('id,username,bio,avatar_url,author_enabled').single();
+      if(error||!data)throw new Error(error?.message||'Save failed.');
+      setProfile(data);setMessage('Profile saved.');
+    }catch(e){setMessage(e instanceof Error?e.message:'Save failed.');}
+    finally{setSaving(false);}
+  }
   if (loading) return <div style={{background:'#0a0a0a',minHeight:'100vh',color:'#fff',padding:'2rem'}}>Loading...</div>;
 
   if(!profile) return <main className="p-8"><Link href="/browse">Back to browse</Link><p>Author profile unavailable.</p></main>;
@@ -33,6 +51,12 @@ export default function ProfilePage() {
         <h1 style={{fontFamily:'Syne,sans-serif',fontSize:'2rem',fontWeight:700}}>{profile.username}</h1>
         {profile.bio && <p style={{fontFamily:'Lora,serif',color:'#c8c0b4',marginTop:'0.5rem'}}>{profile.bio}</p>}
       </div>
+      {own&&<form onSubmit={save} className="grid gap-3 mb-8">
+      <h2>Edit public profile</h2><label>Pen name<input required maxLength={80} value={pen} onChange={e=>setPen(e.target.value)} className="block w-full border rounded p-2"/></label>
+      <p className="text-sm">Choose a public name, not your email address.</p>
+      <label>Biography<textarea maxLength={2000} value={bio} onChange={e=>setBio(e.target.value)} className="block w-full border rounded p-2"/></label>
+      <button disabled={saving||!pen.trim()||pen.includes('@')} className="bg-[#c0392b] rounded p-3">Save profile</button>
+      {message&&<p role="status">{message}</p>}</form>}
       <h2 style={{fontFamily:'Syne,sans-serif',color:'#c0392b',marginBottom:'1rem'}}>Stories</h2>
       {stories.map(s => (
         <Link key={s.id} href={`/story/${s.id}`} style={{textDecoration:'none',color:'inherit'}}>
