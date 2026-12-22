@@ -85,7 +85,7 @@ export default function Home() {
         <div className="hero-left">
           <p className="eyebrow">The writer-first platform</p>
           <h1 className="hero-title">Read what<br/>they <em>wrote.</em><br/>Keep what<br/>you <em>earned.</em></h1>
-          <p className="hero-desc">Wroteit takes only 5–8% — so your readers support actually reaches you. Publish your novel, grow your audience, earn fairly.</p>
+          <p className="hero-desc">Wroteit takes a flat 10% — so your readers support actually reaches you. Publish your novel, grow your audience, earn fairly.</p>
           <div className="hero-actions">
             <Link href="/auth" className="btn-hero-fill">Start Writing Free</Link>
             <Link href="/browse" className="btn-hero-outline">Browse Stories</Link>
@@ -114,7 +114,7 @@ export default function Home() {
         {[
           {num:'2.4',unit:'M+',label:'Stories Published'},
           {num:'18',unit:'M+',label:'Active Readers'},
-          {num:'5–8',unit:'%',label:'Platform Fee'},
+          {num:'10',unit:'%',label:'Platform Fee'},
           {num:'140',unit:'+',label:'Countries'},
         ].map(s => (
           <div key={s.label} style={{textAlign:'center'}}>
@@ -129,7 +129,7 @@ export default function Home() {
         <h2 className="section-title">Built for writers,<br/>not <em>corporations.</em></h2>
         <div className="features-grid">
           {[
-            {icon:'✍️',title:'Keep Your Earnings',desc:'We take only 5–8%. Competitors take 40–70%. Your readers support belongs to you.'},
+            {icon:'✍️',title:'Keep Your Earnings',desc:'We charge a flat 10%. Competitors take 40–70%. Your readers support belongs to you.'},
             {icon:'📖',title:'Locked Chapters',desc:'Offer free chapters to hook readers, then let them unlock the rest. You set the price.'},
             {icon:'🌍',title:'Global Payments',desc:'Accept tips and unlocks via UPI in India and PayPal worldwide. No friction.'},
             {icon:'🔍',title:'Real Discoverability',desc:'New writers get featured. We surface quality, not just popularity.'},
@@ -157,7 +157,7 @@ export default function Home() {
             </div>
             <div className="compare-card us">
               <p className="compare-title">Wroteit</p>
-              <p className="compare-fee">5–8%</p>
+              <p className="compare-fee">10%</p>
               <p className="compare-desc">We cover hosting and payments. You keep the rest. No contracts. No restrictions.</p>
             </div>
           </div>
@@ -177,7 +177,7 @@ export default function Home() {
       <footer>
         <Link href="/" className="logo" style={{fontSize:'1.1rem'}}>WROTE<span style={{color:'#c0392b'}}>IT</span></Link>
         <p>© 2025 Wroteit. Built for writers.</p>
-        <p>5–8% fee · Fair for creators</p>
+        <p>Flat 10% fee · Fair for creators</p>
       </footer>
     </main>
   )
