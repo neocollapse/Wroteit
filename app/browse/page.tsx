@@ -29,12 +29,12 @@ export default function BrowsePage() {
         <Link href="/" style={{ fontFamily: 'Syne, sans-serif', fontSize: '1.5rem', fontWeight: 700, color: '#c0392b', textDecoration: 'none' }}>
           Wroteit
         </Link>
-        <Link href="/auth" style={{ background: '#c0392b', color: '#fff', padding: '0.5rem 1.2rem', borderRadius: '6px', textDecoration: 'none', fontFamily: 'Syne, sans-serif', fontSize: '0.9rem' }}>
+        <Link href="/auth" style={{ background: '#c0392b', color: '#fff', padding: '0.5rem 1.2rem', borderRadius: '6px', textDecoration: 'none', fontFamily: 'Lora, Georgia, serif', fontSize: '0.9rem' }}>
           Sign In
         </Link>
       </div>
 
-      <h1 style={{ fontFamily: 'Syne, sans-serif', fontSize: '2rem', fontWeight: 700, marginBottom: '0.5rem' }}>Browse Stories</h1>
+      <h1 style={{ fontFamily: 'Lora, Georgia, serif', fontSize: '2rem', fontWeight:600, marginBottom: '0.5rem' }}>Browse Stories</h1>
       <p style={{ fontFamily: 'Lora, serif', color: '#888', marginBottom: '2rem' }}>Discover new worlds written by independent authors.</p>
 
       {loading ? (
@@ -54,11 +54,11 @@ export default function BrowsePage() {
                 </div>
                 <div style={{ padding: '1rem' }}>
                   {story.genre && (
-                    <span style={{ fontSize: '0.7rem', color: '#c0392b', fontFamily: 'Syne, sans-serif', textTransform: 'uppercase' as const }}>
+                    <span style={{ fontSize: '0.7rem', color: '#c0392b', fontFamily: 'Lora, Georgia, serif', textTransform: 'uppercase' as const }}>
                       {story.genre}
                     </span>
                   )}
-                  <h3 style={{ fontFamily: 'Syne, sans-serif', fontSize: '1rem', fontWeight: 600, margin: '0.3rem 0' }}>
+                  <h3 style={{ fontFamily: 'Lora, Georgia, serif', fontSize: '1rem', fontWeight: 600, margin: '0.3rem 0' }}>
                     {story.title}
                   </h3>
                   <p style={{ fontFamily: 'Lora, serif', fontSize: '0.8rem', color: '#888', margin: 0 }}>
