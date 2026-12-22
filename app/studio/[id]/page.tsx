@@ -8,6 +8,7 @@ export default function Studio(){
  const {id}=useParams<{id:string}>();
  const [story,setStory]=useState('');
  const [chapters,setChapters]=useState<Chapter[]>([]);
+ const [editing,setEditing]=useState<string|null>(null);
  const [title,setTitle]=useState('');
  const [content,setContent]=useState('');
  const [error,setError]=useState('');
@@ -25,24 +26,45 @@ export default function Studio(){
   setStory(s.title);setChapters(data||[]);setReady(true);
  }
  useEffect(()=>{setReady(false);void load();},[id]);
+ async function edit(ch:Chapter){
+  setBusy(true);setError('');
+  try{
+   const db=createClient();
+   const {data,error}=await db.rpc('get_chapter_content',{p_chapter_id:ch.id});
+   if(error||!data?.length)throw new Error(error?.message||'Chapter unavailable.');
+   setEditing(ch.id);setTitle(ch.title);setContent(data[0].content??'');
+  }catch(e){setError(e instanceof Error?e.message:'Unable to edit chapter.');}
+  finally{setBusy(false);}
+ }
+ async function remove(ch:Chapter){
+  if(busy||!window.confirm('Permanently delete this chapter?'))return;
+  setBusy(true);setError('');
+  try{
+   const {data,error}=await createClient().from('chapters').delete().eq('id',ch.id).eq('story_id',id).select('id').single();
+   if(error||!data)throw new Error(error?.message||'Delete failed.');
+   if(editing===ch.id){setEditing(null);setTitle('');setContent('');}
+   await load();
+  }catch(e){setError(e instanceof Error?e.message:'Delete failed.');}
+  finally{setBusy(false);}
+ }
  async function publish(e:React.FormEvent){
   e.preventDefault();if(!ready||busy||!title.trim()||!content.trim())return;
   setBusy(true);setError('');
   try{
    const db=createClient();
-   const {error}=await db.from('chapters').insert({story_id:id,title:title.trim(),content:content.trim(),chapter_number:Math.max(0,...chapters.map(c=>c.chapter_number))+1,is_locked:false});
+   const {error}=editing ? await db.from('chapters').update({title:title.trim(),content:content.trim()}).eq('id',editing).eq('story_id',id).select('id').single() : await db.from('chapters').insert({story_id:id,title:title.trim(),content:content.trim(),chapter_number:Math.max(0,...chapters.map(c=>c.chapter_number))+1,is_locked:false});
    if(error)throw error;
-   setTitle('');setContent('');await load();
+   setEditing(null);setTitle('');setContent('');await load();
   }catch(e){setError(e instanceof Error?e.message:String((e as {message?:string})?.message||'Publishing failed.'));}
   finally{setBusy(false);}
  }
  return <main className="max-w-3xl mx-auto p-6 min-h-screen bg-[#0a0a0a] text-[#f0ece4]">
  <Link href="/dashboard">← Author Studio</Link><h1 className="text-3xl my-6">{story||'Chapter studio'}</h1>
  {error&&<p role="alert" className="text-red-400">{error}</p>}
- {ready&&<><h2>Published chapters</h2>{chapters.map(c=><p key={c.id}>{c.chapter_number}. {c.title}</p>)}
- <form onSubmit={publish} className="grid gap-4 mt-8"><h2 className="text-xl">Publish a free chapter</h2>
+ {ready&&<><h2>Published chapters</h2>{chapters.map(c=><div key={c.id} className="flex flex-wrap gap-4 py-3 border-b border-neutral-700"><span className="flex-1">{c.chapter_number}. {c.title}</span><button disabled={busy} onClick={()=>edit(c)}>Edit</button><button disabled={busy} onClick={()=>remove(c)} className="text-red-400">Delete</button></div>)}
+ <form onSubmit={publish} className="grid gap-4 mt-8"><h2 className="text-xl">{editing?'Edit chapter':'Publish a free chapter'}</h2>
  <label>Chapter title<input required value={title} onChange={e=>setTitle(e.target.value)} className="block w-full border border-gray-600 rounded p-3"/></label>
  <label>Chapter text<textarea required rows={18} value={content} onChange={e=>setContent(e.target.value)} className="block w-full border border-gray-600 rounded p-3"/></label>
- <button disabled={busy} className="bg-[#c0392b] rounded p-3">{busy?'Publishing…':'Publish chapter'}</button></form></>}
+ <button disabled={busy} className="bg-[#c0392b] rounded p-3">{busy?'Saving…':editing?'Save changes':'Publish chapter'}</button>{editing&&<button type="button" disabled={busy} onClick={()=>{setEditing(null);setTitle('');setContent('');}}>Cancel editing</button>}</form></>}
  </main>;
 }
