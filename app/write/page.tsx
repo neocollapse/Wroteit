@@ -19,7 +19,11 @@ export default function WritePage() {
       const supabase = createClient();
       const { data } = await supabase.auth.getUser();
       if (!data.user) router.push('/auth');
-      else setUser(data.user);
+      else {
+        const {data:p}=await supabase.from('profiles').select('author_enabled').eq('id',data.user.id).single();
+        if(!p?.author_enabled){router.replace('/dashboard');return;}
+        setUser(data.user);
+      }
     };
     getUser();
   }, []);
@@ -27,6 +31,7 @@ export default function WritePage() {
   const handleCoverChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>2*1024*1024) { alert('Choose a JPG, PNG or WebP under 2 MB.'); return; }
     setCoverFile(file);
     setCoverPreview(URL.createObjectURL(file));
   };
@@ -35,26 +40,24 @@ export default function WritePage() {
     if (!title.trim()) return alert('Title required');
     setSaving(true);
     const supabase = createClient();
-    let cover_url = null;
-
-    if (coverFile) {
-      const ext = coverFile.name.split('.').pop();
-      const path = `${user.id}/${Date.now()}.${ext}`;
-      const { error: uploadError } = await supabase.storage
-        .from('covers')
-        .upload(path, coverFile, { upsert: true });
-      if (!uploadError) {
-        const { data: urlData } = supabase.storage.from('covers').getPublicUrl(path);
-        cover_url = urlData.publicUrl;
+    try {
+      if(!user) throw new Error('Sign in as an author first.');
+      const {data:story,error}=await supabase.from('stories').insert({title:title.trim(),description,genre,author_id:user.id}).select('id').single();
+      if(error||!story)throw new Error(error?.message||'Story creation failed.');
+      if(coverFile){
+        const ext=coverFile.type==='image/jpeg'?'jpg':coverFile.type==='image/png'?'png':'webp';
+        const path=story.id+'/'+crypto.randomUUID()+'.'+ext;
+        const bucket=supabase.storage.from('story-covers');
+        const {error:uploadError}=await bucket.upload(path,coverFile,{upsert:false});
+        if(uploadError){alert('Story created, but cover upload failed: '+uploadError.message);}
+        else{
+          const {error:updateError}=await supabase.from('stories').update({cover_url:bucket.getPublicUrl(path).data.publicUrl}).eq('id',story.id).eq('author_id',user.id);
+          if(updateError){await bucket.remove([path]);alert('Story created, but cover could not be saved: '+updateError.message);}
+        }
       }
-    }
-
-    const { error } = await supabase.from('stories').insert({
-      title, description, genre, author_id: user.id, cover_url
-    });
-    setSaving(false);
-    if (error) alert(error.message);
-    else router.push('/dashboard');
+      router.push('/studio/'+story.id);
+    }catch(e){alert(e instanceof Error?e.message:'Story creation failed.');}
+    finally{setSaving(false);}
   };
 
   const genres = ['Fantasy','Isekai','LitRPG','Xianxia','Sci-Fi','Romance','Horror','Mystery','Action','Thriller','Fan Fiction','Historical','Comedy'];
@@ -117,7 +120,7 @@ export default function WritePage() {
 
       <button
         onClick={handleSubmit}
-        disabled={saving}
+        disabled={saving||!user}
         style={{background:'#c0392b',color:'#fff',border:'none',borderRadius:'10px',padding:'0.9rem 2rem',fontFamily:'Syne, sans-serif',fontWeight:700,fontSize:'1rem',cursor:saving?'not-allowed':'pointer',opacity:saving?0.7:1,width:'100%',transition:'all 0.2s'}}
       >
         {saving ? 'Creating...' : 'Create Story →'}
