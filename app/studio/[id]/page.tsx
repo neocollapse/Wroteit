@@ -7,6 +7,7 @@ type Chapter={id:string;title:string;chapter_number:number};
 export default function Studio(){
  const {id}=useParams<{id:string}>();
  const [story,setStory]=useState('');
+ const [cover,setCover]=useState<string|null>(null);
  const [storyTitle,setStoryTitle]=useState('');
  const [description,setDescription]=useState('');
  const [genre,setGenre]=useState('');
@@ -23,13 +24,32 @@ export default function Studio(){
   const {data:{user}}=await db.auth.getUser();
   if(!user){setError('Sign in first.');return;}
   const {data:p}=await db.from('profiles').select('author_enabled').eq('id',user.id).single();
-  const {data:s}=await db.from('stories').select('title,description,genre').eq('id',id).eq('author_id',user.id).single();
+  const {data:s}=await db.from('stories').select('title,description,genre,cover_url').eq('id',id).eq('author_id',user.id).single();
   if(!p?.author_enabled||!s){setError('Only the owner can manage this story.');return;}
   const {data,error}=await db.from('chapters').select('id,title,chapter_number').eq('story_id',id).order('chapter_number');
   if(error){setError(error.message);return;}
-  setStory(s.title);setStoryTitle(s.title);setDescription(s.description??'');setGenre(s.genre??'');setChapters(data||[]);setReady(true);
+  setStory(s.title);setCover(s.cover_url??null);setStoryTitle(s.title);setDescription(s.description??'');setGenre(s.genre??'');setChapters(data||[]);setReady(true);
  }
  useEffect(()=>{setReady(false);void load();},[id]);
+ async function replaceCover(file:File){
+  if(!ready||busy)return;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>2097152){setError('Choose JPG, PNG or WebP up to 2 MB.');return;}
+  setBusy(true);setError('');setNotice('');
+  try{
+   const db=createClient();const {data:{user}}=await db.auth.getUser();
+   if(!user)throw new Error('Sign in first.');
+   const ext=file.type==='image/jpeg'?'jpg':file.type==='image/png'?'png':'webp';
+   const path=id+'/'+crypto.randomUUID()+'.'+ext;
+   const bucket=db.storage.from('story-covers');
+   const {error:uploadError}=await bucket.upload(path,file,{upsert:false});
+   if(uploadError)throw new Error(uploadError.message);
+   const url=bucket.getPublicUrl(path).data.publicUrl;
+   const {data,error}=await db.from('stories').update({cover_url:url}).eq('id',id).eq('author_id',user.id).select('cover_url').single();
+   if(error||!data){await bucket.remove([path]);throw new Error(error?.message||'Cover update failed.');}
+   setCover(data.cover_url);setNotice('Cover updated.');
+  }catch(e){setError(e instanceof Error?e.message:'Cover update failed.');}
+  finally{setBusy(false);}
+ }
  async function saveStory(e:React.FormEvent){
   e.preventDefault();if(!ready||busy||!storyTitle.trim())return;
   setBusy(true);setError('');setNotice('');
@@ -79,7 +99,7 @@ export default function Studio(){
  <Link href="/dashboard">← Author Studio</Link><h1 className="text-3xl my-6">{story||'Chapter studio'}</h1>
  {error&&<p role="alert" className="text-red-400">{error}</p>}
  {notice&&<p role="status">{notice}</p>}
- {ready&&<><form onSubmit={saveStory} className="grid gap-3 mb-8"><h2 className="text-xl">Story details</h2>
+ {ready&&<><form onSubmit={saveStory} className="grid gap-3 mb-8"><h2 className="text-xl">Story details</h2>{cover&&<img src={cover} alt="Current story cover" className="w-32 rounded"/>}<label>Replace cover<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e=>{const file=e.target.files?.[0];e.target.value="";if(file)void replaceCover(file);}} className="block w-full"/></label>
  <label>Story title<input required value={storyTitle} onChange={e=>setStoryTitle(e.target.value)} className="block w-full border border-gray-600 rounded p-3"/></label>
  <label>Description<textarea rows={5} value={description} onChange={e=>setDescription(e.target.value)} className="block w-full border border-gray-600 rounded p-3"/></label>
  <label>Genre<input value={genre} onChange={e=>setGenre(e.target.value)} className="block w-full border border-gray-600 rounded p-3"/></label>
