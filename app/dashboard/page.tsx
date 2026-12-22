@@ -70,7 +70,7 @@ export default function DashboardPage() {
         {stories.length === 0 ? (
           <div style={{background:'#141414',border:'1px solid #222',borderRadius:'10px',padding:'3rem',textAlign:'center'}}>
             <p style={{fontFamily:'Lora,serif',color:'#666',marginBottom:'1rem'}}>No stories yet.</p>
-            <Link href="/write" style={{background:'#c0392b',color:'#fff',padding:'0.7rem 1.5rem',borderRadius:'6px',textDecoration:'none',fontFamily:'Syne,sans-serif'}}>Write your first story</Link>}
+            <Link href="/write" style={{background:'#c0392b',color:'#fff',padding:'0.7rem 1.5rem',borderRadius:'6px',textDecoration:'none',fontFamily:'Syne,sans-serif'}}>Write your first story</Link>
           </div>
         ) : stories.map(s => (
           <div key={s.id} style={{background:'#141414',border:'1px solid #222',borderRadius:'10px',padding:'1.2rem',marginBottom:'0.8rem',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
