@@ -60,10 +60,16 @@ export default function Home() {
         footer{padding:2rem 4rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
         footer p{font-family:'Syne',sans-serif;font-size:0.75rem;color:var(--muted)}
         @media(max-width:768px){nav{padding:1rem 1.5rem}.nav-links{display:none}.hero{grid-template-columns:1fr}.hero-left{padding:6rem 1.5rem 3rem}.hero-right{padding:3rem 1.5rem}.stats-bar{gap:2rem;flex-wrap:wrap}.section{padding:4rem 1.5rem}.features-grid{grid-template-columns:1fr}.compare-grid{grid-template-columns:1fr}.cta-section{padding:5rem 1.5rem}footer{flex-direction:column;gap:1rem;text-align:center}}
+        .logo{display:inline-block;white-space:nowrap;line-height:1.15;flex-shrink:0}
+        .hero-left,.hero-right,.feature-card,.compare-card{min-width:0}
+        .hero-title{line-height:1.12}
+        .story-meta{line-height:1.5}
+        @media(max-width:1050px){nav{padding:1rem 2rem}.nav-links{gap:1rem}.hero-left,.hero-right{padding:5rem 2rem 3rem}.features-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:850px){nav{position:sticky;flex-wrap:wrap;gap:.8rem;padding:1rem clamp(1rem,4vw,2rem)}.nav-links{display:none}.hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:0}.hero-left{padding:3.5rem clamp(1rem,5vw,2rem);border-right:0}.hero-right{padding:2.5rem clamp(1rem,5vw,2rem)}.hero-title{font-size:clamp(2rem,7vw,3.5rem)}.stats-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:2rem 1rem;gap:1.5rem}.stat-label{letter-spacing:1px}.compare-section{padding:4rem 1.25rem}.compare-grid{grid-template-columns:minmax(0,1fr)}.features-grid{grid-template-columns:minmax(0,1fr)}.section{padding:3.5rem 1.25rem}.feature-card{padding:1.5rem}.hero-actions a{flex:1 1 12rem;text-align:center}.btn-outline,.btn-fill{padding:.65rem .85rem}.cta-section{padding:4rem 1.25rem}footer{padding:2rem 1.25rem}}
       `}</style>
 
       <nav>
-        <Link href="/" className="logo">Wrote<span>it</span></Link>
+        <Link href="/" className="logo">WROTE<span>IT</span></Link>
         <ul className="nav-links">
           <li><Link href="/browse">Browse</Link></li>
           <li><a href="#">Writers</a></li>
@@ -169,7 +175,7 @@ export default function Home() {
       </div>
 
       <footer>
-        <Link href="/" className="logo" style={{fontSize:'1.1rem'}}>Wrote<span style={{color:'#c0392b'}}>it</span></Link>
+        <Link href="/" className="logo" style={{fontSize:'1.1rem'}}>WROTE<span style={{color:'#c0392b'}}>IT</span></Link>
         <p>© 2025 Wroteit. Built for writers.</p>
         <p>5–8% fee · Fair for creators</p>
       </footer>
