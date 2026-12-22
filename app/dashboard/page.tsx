@@ -78,6 +78,7 @@ export default function DashboardPage() {
               <p style={{fontFamily:'Syne,sans-serif',fontWeight:600,marginBottom:'0.2rem'}}>{s.title}</p>
               <p style={{fontFamily:'Syne,sans-serif',fontSize:'0.75rem',color:'#c0392b'}}>{s.genre || 'No genre'}</p>
             </div>
+            <Link href={`/studio/${s.id}`} style={{color:"#f0ece4"}}>Manage chapters</Link>
             <Link href={`/story/${s.id}`} style={{color:'#c0392b',textDecoration:'none',fontFamily:'Syne,sans-serif',fontSize:'0.85rem'}}>View →</Link>
           </div>
         ))}
