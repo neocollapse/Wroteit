@@ -19,7 +19,7 @@ export default function Home() {
         .hero{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;padding-top:64px}
         .hero-left{padding:7rem 4rem 5rem;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--border)}
         .eyebrow{font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem}
-        .hero-title{font-family:'Syne',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:1.5rem}
+        .hero-title{font-family:'Lora',Georgia,serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:400;line-height:1.05;letter-spacing:-0.04em;margin-bottom:1.5rem}
         .hero-title em{font-family:'Lora',serif;font-style:italic;font-weight:400;color:var(--accent)}
         .hero-desc{color:#c8c0b4;font-size:1.05rem;line-height:1.7;max-width:480px;margin-bottom:2.5rem}
         .hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
