@@ -74,8 +74,8 @@ export default function WritePage() {
 
   return (
     <main style={{background:'#0a0a0a',minHeight:'100vh',color:'#f0ece4',padding:'2rem',maxWidth:'700px',margin:'0 auto'}}>
-      <h1 style={{fontFamily:'Syne, sans-serif',fontSize:'1.8rem',fontWeight:800,marginBottom:'0.3rem'}}>New Story</h1>
-      <p style={{fontFamily:'Syne, sans-serif',fontSize:'0.82rem',color:'#6a6460',marginBottom:'2rem'}}>Fill in the details and upload a cover to get started.</p>
+      <h1 style={{fontFamily:'Lora, Georgia, serif',fontSize:'1.8rem',fontWeight:600,marginBottom:'0.3rem'}}>New Story</h1>
+      <p style={{fontFamily:'Lora, Georgia, serif',fontSize:'0.82rem',color:'#6a6460',marginBottom:'2rem'}}>Fill in the details and upload a cover to get started.</p>
 
       <div style={{display:'flex',gap:'2rem',marginBottom:'1.5rem',flexWrap:'wrap'}}>
         {/* Cover Upload */}
@@ -89,9 +89,9 @@ export default function WritePage() {
             ? <img src={coverPreview} alt="Cover" style={{width:'100%',height:'100%',objectFit:'cover'}} />
             : <>
                 <span style={{fontSize:'2rem',marginBottom:'0.5rem'}}>📖</span>
-                <span style={{fontFamily:'Syne, sans-serif',fontSize:'0.65rem',color:'#6a6460',textAlign:'center',padding:'0 0.5rem'}}>Upload Cover</span>
-                <span style={{fontFamily:'Syne, sans-serif',fontSize:'0.58rem',color:'#444',marginTop:'0.2rem'}}>JPG/PNG/WEBP</span>
-                <span style={{fontFamily:'Syne, sans-serif',fontSize:'0.58rem',color:'#444'}}>Max 2MB</span>
+                <span style={{fontFamily:'Lora, Georgia, serif',fontSize:'0.65rem',color:'#6a6460',textAlign:'center',padding:'0 0.5rem'}}>Upload Cover</span>
+                <span style={{fontFamily:'Lora, Georgia, serif',fontSize:'0.58rem',color:'#444',marginTop:'0.2rem'}}>JPG/PNG/WEBP</span>
+                <span style={{fontFamily:'Lora, Georgia, serif',fontSize:'0.58rem',color:'#444'}}>Max 2MB</span>
               </>
           }
           <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" style={{display:'none'}} onChange={handleCoverChange} />
@@ -121,7 +121,7 @@ export default function WritePage() {
       <button
         onClick={handleSubmit}
         disabled={saving||!user}
-        style={{background:'#c0392b',color:'#fff',border:'none',borderRadius:'10px',padding:'0.9rem 2rem',fontFamily:'Syne, sans-serif',fontWeight:700,fontSize:'1rem',cursor:saving?'not-allowed':'pointer',opacity:saving?0.7:1,width:'100%',transition:'all 0.2s'}}
+        style={{background:'#c0392b',color:'#fff',border:'none',borderRadius:'10px',padding:'0.9rem 2rem',fontFamily:'Lora, Georgia, serif',fontWeight:600,fontSize:'1rem',cursor:saving?'not-allowed':'pointer',opacity:saving?0.7:1,width:'100%',transition:'all 0.2s'}}
       >
         {saving ? 'Creating...' : 'Create Story →'}
       </button>
