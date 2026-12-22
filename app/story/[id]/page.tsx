@@ -1,4 +1,5 @@
 'use client';
+import AuthorSupport from '@/components/AuthorSupport';
 import { useEffect, useState } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import Link from 'next/link';
@@ -35,6 +36,7 @@ export default function StoryPage() {
           <p style={{fontFamily:'Lora, Georgia, serif',fontWeight:600}}><Link href={`/story/${params.id}/chapter/${ch.id}`}>{ch.chapter_number}. {ch.title}{ch.is_locked ? ' · Locked' : ''}</Link></p>
         </div>
       ))}
+      <AuthorSupport storyId={params.id}/>
     </main>
   );
 }
