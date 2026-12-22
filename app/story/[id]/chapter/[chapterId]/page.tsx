@@ -1,9 +1,10 @@
 'use client';
+import AuthorSupport from '@/components/AuthorSupport';
 import {useEffect,useState} from 'react';
 import {useParams} from 'next/navigation';
 import Link from 'next/link';
 import {createClient} from '@/utils/supabase/client';
-type Chapter={id:string;title:string;chapter_number:number;is_locked:boolean|null};
+type Chapter={id:string;title:string;chapter_number:number;is_locked:boolean|null;is_final:boolean};
 export default function Reader(){
  const {id,chapterId}=useParams<{id:string;chapterId:string}>();
  const [result,setResult]=useState<{chapters:Chapter[];content:string|null;error:string}|null>(null);
@@ -11,7 +12,7 @@ export default function Reader(){
   let active=true;setResult(null);
   async function load(){
    const db=createClient();
-   const {data,error}=await db.from('chapters').select('id,title,chapter_number,is_locked').eq('story_id',id).order('chapter_number');
+   const {data,error}=await db.from('chapters').select('id,title,chapter_number,is_locked,is_final').eq('story_id',id).order('chapter_number');
    if(!active)return;
    if(error||!data?.some(c=>c.id===chapterId)){setResult({chapters:[],content:null,error:error?.message||'Chapter not found.'});return;}
    const response=await db.rpc('get_chapter_content',{p_chapter_id:chapterId});
@@ -30,6 +31,6 @@ export default function Reader(){
  <nav className="flex justify-between gap-4 border-t border-neutral-700 mt-12 py-6">
  {previous?<Link href={`/story/${id}/chapter/${previous.id}`}>← Previous chapter</Link>:<span/>}
  {next&&<Link href={`/story/${id}/chapter/${next.id}`}>Next chapter →</Link>}
- </nav></>}
+ </nav><AuthorSupport key={chapterId} storyId={id} final={current?.is_final===true&&result.content!==null&&!next}/></>}
  </main>;
 }
