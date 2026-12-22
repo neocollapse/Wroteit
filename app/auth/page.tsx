@@ -47,19 +47,19 @@ export default function AuthPage() {
       </Link>
 
       <div style={{ background: '#141414', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '16px', padding: '2.2rem', width: '100%', maxWidth: '420px' }}>
-        <h2 style={{ fontFamily: 'Syne, sans-serif', fontSize: '1.1rem', fontWeight: 800, color: '#f0ece4', marginBottom: '0.3rem' }}>
+        <h2 style={{ fontFamily: 'Lora, Georgia, serif', fontSize: '1.1rem', fontWeight:600, color: '#f0ece4', marginBottom: '0.3rem' }}>
           {isLogin ? 'Welcome back' : 'Create your account'}
         </h2>
-        <p style={{ fontFamily: 'Syne, sans-serif', fontSize: '0.82rem', color: '#6a6460', marginBottom: '1.8rem' }}>
+        <p style={{ fontFamily: 'Lora, Georgia, serif', fontSize: '0.82rem', color: '#6a6460', marginBottom: '1.8rem' }}>
           {isLogin ? 'Sign in to continue writing.' : 'Start publishing for free.'}
         </p>
 
         {/* Tabs */}
         <div style={{ display: 'flex', background: 'rgba(255,255,255,0.04)', borderRadius: '8px', padding: '4px', marginBottom: '1.8rem', gap: '4px' }}>
-          <button onClick={() => setIsLogin(true)} style={{ flex: 1, padding: '0.55rem', borderRadius: '6px', border: 'none', cursor: 'pointer', fontFamily: 'Syne, sans-serif', fontSize: '0.8rem', fontWeight: 700, background: isLogin ? '#c0392b' : 'transparent', color: isLogin ? 'white' : '#6a6460', transition: 'all 0.2s' }}>
+          <button onClick={() => setIsLogin(true)} style={{ flex: 1, padding: '0.55rem', borderRadius: '6px', border: 'none', cursor: 'pointer', fontFamily: 'Lora, Georgia, serif', fontSize: '0.8rem', fontWeight:600, background: isLogin ? '#c0392b' : 'transparent', color: isLogin ? 'white' : '#6a6460', transition: 'all 0.2s' }}>
             Log In
           </button>
-          <button onClick={() => setIsLogin(false)} style={{ flex: 1, padding: '0.55rem', borderRadius: '6px', border: 'none', cursor: 'pointer', fontFamily: 'Syne, sans-serif', fontSize: '0.8rem', fontWeight: 700, background: !isLogin ? '#c0392b' : 'transparent', color: !isLogin ? 'white' : '#6a6460', transition: 'all 0.2s' }}>
+          <button onClick={() => setIsLogin(false)} style={{ flex: 1, padding: '0.55rem', borderRadius: '6px', border: 'none', cursor: 'pointer', fontFamily: 'Lora, Georgia, serif', fontSize: '0.8rem', fontWeight:600, background: !isLogin ? '#c0392b' : 'transparent', color: !isLogin ? 'white' : '#6a6460', transition: 'all 0.2s' }}>
             Sign Up
           </button>
         </div>
@@ -68,12 +68,12 @@ export default function AuthPage() {
         <input style={inputStyle} type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} />
 
         {message && (
-          <p style={{ fontFamily: 'Syne, sans-serif', fontSize: '0.8rem', color: message.includes('Check') ? '#2ecc71' : '#e74c3c', marginBottom: '1rem', textAlign: 'center' }}>
+          <p style={{ fontFamily: 'Lora, Georgia, serif', fontSize: '0.8rem', color: message.includes('Check') ? '#2ecc71' : '#e74c3c', marginBottom: '1rem', textAlign: 'center' }}>
             {message}
           </p>
         )}
 
-        <button onClick={handleAuth} disabled={loading} style={{ width: '100%', padding: '0.85rem', background: '#c0392b', border: 'none', borderRadius: '10px', color: 'white', fontFamily: 'Syne, sans-serif', fontSize: '0.88rem', fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1, transition: 'all 0.2s' }}>
+        <button onClick={handleAuth} disabled={loading} style={{ width: '100%', padding: '0.85rem', background: '#c0392b', border: 'none', borderRadius: '10px', color: 'white', fontFamily: 'Lora, Georgia, serif', fontSize: '0.88rem', fontWeight:600, cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1, transition: 'all 0.2s' }}>
           {loading ? 'Please wait...' : isLogin ? 'Log In →' : 'Create Account →'}
         </button>
       </div>
