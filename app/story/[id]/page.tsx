@@ -2,8 +2,10 @@
 import { useEffect, useState } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import Link from 'next/link';
+import {useParams} from 'next/navigation';
 
-export default function StoryPage({ params }: { params: { id: string } }) {
+export default function StoryPage() {
+  const params=useParams<{id:string}>();
   const [story, setStory] = useState<any>(null);
   const [chapters, setChapters] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -12,7 +14,7 @@ export default function StoryPage({ params }: { params: { id: string } }) {
     const fetch = async () => {
       const supabase = createClient();
       const { data: s } = await supabase.from('stories').select('*, profiles(username)').eq('id', params.id).single();
-      const { data: c } = await supabase.from('chapters').select('*').eq('story_id', params.id).order('chapter_number');
+      const { data: c } = await supabase.from('chapters').select('id,title,chapter_number,is_locked').eq('story_id', params.id).order('chapter_number');
       setStory(s); setChapters(c || []); setLoading(false);
     };
     fetch();
@@ -30,7 +32,7 @@ export default function StoryPage({ params }: { params: { id: string } }) {
       <h2 style={{fontFamily:'Syne,sans-serif',fontSize:'1rem',color:'#c0392b',marginBottom:'1rem'}}>Chapters</h2>
       {chapters.length === 0 ? <p style={{color:'#666'}}>No chapters yet.</p> : chapters.map(ch => (
         <div key={ch.id} style={{background:'#141414',border:'1px solid #222',borderRadius:'8px',padding:'1rem',marginBottom:'0.5rem'}}>
-          <p style={{fontFamily:'Syne,sans-serif',fontWeight:600}}>{ch.title}</p>
+          <p style={{fontFamily:'Syne,sans-serif',fontWeight:600}}><Link href={`/story/${params.id}/chapter/${ch.id}`}>{ch.chapter_number}. {ch.title}{ch.is_locked ? ' · Locked' : ''}</Link></p>
         </div>
       ))}
     </main>
