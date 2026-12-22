@@ -25,14 +25,14 @@ export default function StoryPage() {
 
   return (
     <main style={{background:'#0a0a0a',minHeight:'100vh',color:'#f0ece4',padding:'2rem',maxWidth:'740px',margin:'0 auto'}}>
-      <Link href="/browse" style={{color:'#c0392b',textDecoration:'none',fontFamily:'Syne,sans-serif',fontSize:'0.85rem'}}>← Browse</Link>
-      <h1 style={{fontFamily:'Syne,sans-serif',fontSize:'2rem',fontWeight:700,margin:'1rem 0 0.3rem'}}>{story.title}</h1>
-      <p style={{fontFamily:'Syne,sans-serif',color:'#888',marginBottom:'1rem'}}>by {story.profiles?.username}</p>
+      <Link href="/browse" style={{color:'#c0392b',textDecoration:'none',fontFamily:'Lora, Georgia, serif',fontSize:'0.85rem'}}>← Browse</Link>
+      <h1 style={{fontFamily:'Lora, Georgia, serif',fontSize:'2rem',fontWeight:600,margin:'1rem 0 0.3rem'}}>{story.title}</h1>
+      <p style={{fontFamily:'Lora, Georgia, serif',color:'#888',marginBottom:'1rem'}}>by {story.profiles?.username}</p>
       <p style={{fontFamily:'Lora,serif',color:'#c8c0b4',lineHeight:1.8,marginBottom:'2rem'}}>{story.description}</p>
-      <h2 style={{fontFamily:'Syne,sans-serif',fontSize:'1rem',color:'#c0392b',marginBottom:'1rem'}}>Chapters</h2>
+      <h2 style={{fontFamily:'Lora, Georgia, serif',fontSize:'1rem',color:'#c0392b',marginBottom:'1rem'}}>Chapters</h2>
       {chapters.length === 0 ? <p style={{color:'#666'}}>No chapters yet.</p> : chapters.map(ch => (
         <div key={ch.id} style={{background:'#141414',border:'1px solid #222',borderRadius:'8px',padding:'1rem',marginBottom:'0.5rem'}}>
-          <p style={{fontFamily:'Syne,sans-serif',fontWeight:600}}><Link href={`/story/${params.id}/chapter/${ch.id}`}>{ch.chapter_number}. {ch.title}{ch.is_locked ? ' · Locked' : ''}</Link></p>
+          <p style={{fontFamily:'Lora, Georgia, serif',fontWeight:600}}><Link href={`/story/${params.id}/chapter/${ch.id}`}>{ch.chapter_number}. {ch.title}{ch.is_locked ? ' · Locked' : ''}</Link></p>
         </div>
       ))}
     </main>
