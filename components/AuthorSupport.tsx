@@ -1,7 +1,8 @@
 'use client';
+import TestPayments from '@/components/TestPayments';
 import {useEffect,useRef,useState} from 'react';
 
-export default function AuthorSupport({storyId,final=false}:{storyId?:string;final?:boolean}){
+export default function AuthorSupport({storyId,authorId,reader=false,final=false}:{storyId?:string;authorId?:string;reader?:boolean;final?:boolean}){
  const end=useRef<HTMLElement>(null);
  const dialog=useRef<HTMLDialogElement>(null);
  const [open,setOpen]=useState(false);
@@ -20,9 +21,9 @@ export default function AuthorSupport({storyId,final=false}:{storyId?:string;fin
  return <section ref={end} className="my-8 rounded-lg border border-neutral-700 p-5">
  <h2 className="text-lg">Support the author</h2>
  <p className="my-2">Enjoyed their work? Tips are entirely optional. Authors receive 90% before processing fees and taxes.</p>
- <p className="text-sm text-neutral-400">Donations are not available yet.</p>
+ <TestPayments key={storyId ?? authorId} placement={reader?'reader':'support'} storyId={storyId} authorId={authorId}/>
  <dialog ref={dialog} onClose={()=>setOpen(false)} className="m-auto w-[min(90vw,28rem)] rounded-xl bg-[#141414] text-[#f0ece4] p-6 backdrop:bg-black/70">
- <h2 className="text-xl">Thank you for reading!</h2><p className="my-4">You reached the final chapter. Author support will be available once payments are enabled.</p>
+ <h2 className="text-xl">Thank you for reading!</h2><p className="my-4">You reached the final chapter. You can close this message to see author support options.</p>
  <button className="rounded border border-neutral-500 px-4 py-2" onClick={()=>dialog.current?.close()}>Close</button>
  </dialog></section>;
 }

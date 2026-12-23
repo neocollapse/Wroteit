@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local Supabase tooling
+/supabase/.temp/
+/supabase/functions/*/node_modules/

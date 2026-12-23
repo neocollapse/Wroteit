@@ -1,0 +1,3 @@
+[functions.wroteit-payments]
+# The handler verifies Stripe signatures or user access tokens itself.
+verify_jwt = false

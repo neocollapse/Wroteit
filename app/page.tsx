@@ -127,8 +127,8 @@ export default function Home() {
         <div className="features-grid">
           {[
             {icon:'✍️',title:'Keep Your Earnings',desc:'We charge a flat 10%. Competitors take 40–70%. Your readers support belongs to you.'},
-            {icon:'📖',title:'Locked Chapters',desc:'Offer free chapters to hook readers, then let them unlock the rest. You set the price.'},
-            {icon:'🌍',title:'Global Payments',desc:'Accept tips and unlocks via UPI in India and PayPal worldwide. No friction.'},
+            {icon:'📖',title:'Locked Chapters',desc:'Publish free chapters and try a priced sample chapter in test mode.'},
+            {icon:'🌍',title:'Author Support',desc:'Try tips and chapter unlocks in test mode. Real payments are not enabled.'},
             {icon:'🔍',title:'Real Discoverability',desc:'New writers get featured. We surface quality, not just popularity.'},
             {icon:'📱',title:'Mobile First',desc:'Your readers are on phones. Our app is built for them from day one.'},
             {icon:'🤝',title:'Writer Community',desc:'Connect with readers, get feedback, build your audience from chapter one.'},

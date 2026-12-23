@@ -68,7 +68,7 @@ export default function ProfilePage() {
           </div>
         </Link>
       ))}
-      {profile.author_enabled&&!own&&<AuthorSupport/>}
+      {profile.author_enabled&&!own&&<AuthorSupport authorId={params.id}/>}
     </main>
   );
 }

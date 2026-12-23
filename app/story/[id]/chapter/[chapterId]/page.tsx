@@ -35,6 +35,6 @@ function ChapterReader({id,chapterId}:{id:string;chapterId:string}){
  <nav className="flex justify-between gap-4 border-t border-neutral-700 mt-12 py-6">
  {previous?<Link href={`/story/${id}/chapter/${previous.id}`}>← Previous chapter</Link>:<span/>}
  {next&&<Link href={`/story/${id}/chapter/${next.id}`}>Next chapter →</Link>}
- </nav><AuthorSupport storyId={id} final={current?.is_final===true&&result.content!==null&&!next}/></>}
+ </nav><AuthorSupport reader storyId={id} final={current?.is_final===true&&result.content!==null&&!next}/></>}
  </main>;
 }

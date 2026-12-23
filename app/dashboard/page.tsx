@@ -1,4 +1,5 @@
 'use client';
+import TestPayments from '@/components/TestPayments';
 import type { Tables } from '@/utils/supabase/database.types';
 import type { User } from '@supabase/supabase-js';
 import { useState, useEffect } from 'react';
@@ -67,6 +68,7 @@ export default function DashboardPage() {
         <h1 style={{fontFamily:'Lora, Georgia, serif',fontSize:'1.8rem',fontWeight:600,marginBottom:'0.5rem'}}>{author ? "Author Studio" : "Your Dashboard"}</h1>
         {error && <p role="alert" style={{color:"#ff9388"}}>{error}</p>}
         {!author && <section style={{padding:"1.5rem",border:"1px solid #333",borderRadius:10,marginBottom:"2rem"}}><h2>Become an author</h2><p>Publish and manage your own stories. This does not grant access to other authors’ work.</p><button disabled={busy} onClick={activateAuthor} style={{background:"#c0392b",padding:"0.7rem 1rem",borderRadius:6,color:"white",marginTop:12}}>{busy ? "Activating…" : "Become an author"}</button><p><Link href="/browse">Browse stories</Link></p></section>}
+        {author && user && <TestPayments placement="dashboard" authorId={user.id}/> }
         {author && user && <Link href={`/profile/${user.id}`}>Your public author page</Link>}
         {author && <>
         <p style={{color:'#666',fontFamily:'Lora,serif',marginBottom:'2rem'}}>{stories.length} {stories.length === 1 ? 'story' : 'stories'} published</p>

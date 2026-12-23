@@ -1,4 +1,5 @@
 'use client';
+import TestPayments from '@/components/TestPayments';
 import Image from 'next/image';
 import {useCallback,useEffect,useState} from 'react';
 import {useParams} from 'next/navigation';
@@ -114,7 +115,7 @@ function StoryStudio({id}:{id:string}){
  <label>Story title<input required value={storyTitle} onChange={e=>setStoryTitle(e.target.value)} className="block w-full border border-gray-600 rounded p-3"/></label>
  <label>Description<textarea rows={5} value={description} onChange={e=>setDescription(e.target.value)} className="block w-full border border-gray-600 rounded p-3"/></label>
  <label>Genre<input value={genre} onChange={e=>setGenre(e.target.value)} className="block w-full border border-gray-600 rounded p-3"/></label>
- <button disabled={busy} className="bg-[#c0392b] rounded p-3">Save story details</button></form><h2>Published chapters</h2>{chapters.map(c=><div key={c.id} className="flex flex-wrap gap-4 py-3 border-b border-neutral-700"><span className="flex-1">{c.chapter_number}. {c.title}</span><button disabled={busy||(!c.is_final&&chapters.some(x=>x.is_final))} onClick={()=>markFinal(c)}>{c.is_final?"Remove final designation":"Mark as final"}</button><button disabled={busy} onClick={()=>edit(c)}>Edit</button><button disabled={busy} onClick={()=>remove(c)} className="text-red-400">Delete</button></div>)}
+ <button disabled={busy} className="bg-[#c0392b] rounded p-3">Save story details</button></form><TestPayments placement="studio" storyId={id}/><h2>Published chapters</h2>{chapters.map(c=><div key={c.id} className="flex flex-wrap gap-4 py-3 border-b border-neutral-700"><span className="flex-1">{c.chapter_number}. {c.title}</span><button disabled={busy||(!c.is_final&&chapters.some(x=>x.is_final))} onClick={()=>markFinal(c)}>{c.is_final?"Remove final designation":"Mark as final"}</button><button disabled={busy} onClick={()=>edit(c)}>Edit</button><button disabled={busy} onClick={()=>remove(c)} className="text-red-400">Delete</button></div>)}
  <form onSubmit={publish} className="grid gap-4 mt-8"><h2 className="text-xl">{editing?'Edit chapter':'Publish a free chapter'}</h2>
  <label>Chapter title<input required value={title} onChange={e=>setTitle(e.target.value)} className="block w-full border border-gray-600 rounded p-3"/></label>
  <label>Chapter text<textarea required rows={18} value={content} onChange={e=>setContent(e.target.value)} className="block w-full border border-gray-600 rounded p-3"/></label>
