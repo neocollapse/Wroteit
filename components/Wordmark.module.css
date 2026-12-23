@@ -1,0 +1,32 @@
+.wordmark {
+  display: inline-block;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-family: Lora, Georgia, serif;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  color: #f0ece4;
+  text-decoration: none;
+}
+
+.wordmark span {
+  color: #c0392b;
+}
+
+.header {
+  font-size: 1.5rem;
+}
+
+.footer {
+  font-size: 1.1rem;
+}
+
+.dashboard {
+  font-size: 1.3rem;
+}
+
+.auth {
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+}

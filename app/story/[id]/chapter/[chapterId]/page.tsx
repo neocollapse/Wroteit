@@ -7,9 +7,13 @@ import {createClient} from '@/utils/supabase/client';
 type Chapter={id:string;title:string;chapter_number:number;is_locked:boolean|null;is_final:boolean};
 export default function Reader(){
  const {id,chapterId}=useParams<{id:string;chapterId:string}>();
+ return <ChapterReader key={id + '/' + chapterId} id={id} chapterId={chapterId} />;
+}
+
+function ChapterReader({id,chapterId}:{id:string;chapterId:string}){
  const [result,setResult]=useState<{chapters:Chapter[];content:string|null;error:string}|null>(null);
  useEffect(()=>{
-  let active=true;setResult(null);
+  let active=true;
   async function load(){
    const db=createClient();
    const {data,error}=await db.from('chapters').select('id,title,chapter_number,is_locked,is_final').eq('story_id',id).order('chapter_number');
@@ -31,6 +35,6 @@ export default function Reader(){
  <nav className="flex justify-between gap-4 border-t border-neutral-700 mt-12 py-6">
  {previous?<Link href={`/story/${id}/chapter/${previous.id}`}>← Previous chapter</Link>:<span/>}
  {next&&<Link href={`/story/${id}/chapter/${next.id}`}>Next chapter →</Link>}
- </nav><AuthorSupport key={chapterId} storyId={id} final={current?.is_final===true&&result.content!==null&&!next}/></>}
+ </nav><AuthorSupport storyId={id} final={current?.is_final===true&&result.content!==null&&!next}/></>}
  </main>;
 }

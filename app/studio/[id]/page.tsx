@@ -1,11 +1,16 @@
 'use client';
-import {useEffect,useState} from 'react';
+import Image from 'next/image';
+import {useCallback,useEffect,useState} from 'react';
 import {useParams} from 'next/navigation';
 import Link from 'next/link';
 import {createClient} from '@/utils/supabase/client';
 type Chapter={id:string;title:string;chapter_number:number;is_final:boolean};
 export default function Studio(){
  const {id}=useParams<{id:string}>();
+ return <StoryStudio key={id} id={id} />;
+}
+
+function StoryStudio({id}:{id:string}){
  const [story,setStory]=useState('');
  const [cover,setCover]=useState<string|null>(null);
  const [storyTitle,setStoryTitle]=useState('');
@@ -19,7 +24,7 @@ export default function Studio(){
  const [error,setError]=useState('');
  const [busy,setBusy]=useState(false);
  const [ready,setReady]=useState(false);
- async function load(){
+ const load = useCallback(async () => {
   const db=createClient();
   const {data:{user}}=await db.auth.getUser();
   if(!user){setError('Sign in first.');return;}
@@ -29,8 +34,8 @@ export default function Studio(){
   const {data,error}=await db.from('chapters').select('id,title,chapter_number,is_final').eq('story_id',id).order('chapter_number');
   if(error){setError(error.message);return;}
   setStory(s.title);setCover(s.cover_url??null);setStoryTitle(s.title);setDescription(s.description??'');setGenre(s.genre??'');setChapters(data||[]);setReady(true);
- }
- useEffect(()=>{setReady(false);void load();},[id]);
+ }, [id]);
+ useEffect(()=>{void load();},[load]);
  async function replaceCover(file:File){
   if(!ready||busy)return;
   if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>2097152){setError('Choose JPG, PNG or WebP up to 2 MB.');return;}
@@ -105,7 +110,7 @@ export default function Studio(){
  <Link href="/dashboard">← Author Studio</Link><h1 className="text-3xl my-6">{story||'Chapter studio'}</h1>
  {error&&<p role="alert" className="text-red-400">{error}</p>}
  {notice&&<p role="status">{notice}</p>}
- {ready&&<><form onSubmit={saveStory} className="grid gap-3 mb-8"><h2 className="text-xl">Story details</h2>{cover&&<img src={cover} alt="Current story cover" className="w-32 rounded"/>}<label>Replace cover<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e=>{const file=e.target.files?.[0];e.target.value="";if(file)void replaceCover(file);}} className="block w-full"/></label>
+ {ready&&<><form onSubmit={saveStory} className="grid gap-3 mb-8"><h2 className="text-xl">Story details</h2>{cover&&<Image src={cover} alt="Current story cover" width={128} height={192} className="w-32 h-auto rounded"/>}<label>Replace cover<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e=>{const file=e.target.files?.[0];e.target.value="";if(file)void replaceCover(file);}} className="block w-full"/></label>
  <label>Story title<input required value={storyTitle} onChange={e=>setStoryTitle(e.target.value)} className="block w-full border border-gray-600 rounded p-3"/></label>
  <label>Description<textarea rows={5} value={description} onChange={e=>setDescription(e.target.value)} className="block w-full border border-gray-600 rounded p-3"/></label>
  <label>Genre<input value={genre} onChange={e=>setGenre(e.target.value)} className="block w-full border border-gray-600 rounded p-3"/></label>

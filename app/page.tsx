@@ -1,16 +1,14 @@
 import Link from 'next/link'
+import Wordmark from '@/components/Wordmark'
 
 export default function Home() {
   return (
     <main style={{background:'#0a0a0a',color:'#f0ece4',fontFamily:"'Lora', serif",overflowX:'hidden'}}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap');
         *{margin:0;padding:0;box-sizing:border-box}
         :root{--accent:#c0392b;--accent2:#e74c3c;--bg2:#111;--ink2:#c8c0b4;--muted:#6a6460;--border:rgba(255,255,255,0.08);--surface:#1a1a1a}
         a{text-decoration:none;color:inherit}
         nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 4rem;background:rgba(10,10,10,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
-        .logo{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:-1px}
-        .logo span{color:var(--accent)}
         .nav-links{display:flex;gap:2.5rem;list-style:none}
         .nav-links a{font-family:'Lora',Georgia,serif;font-size:0.82rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
         .nav-links a:hover{color:#f0ece4}
@@ -60,7 +58,6 @@ export default function Home() {
         footer{padding:2rem 4rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
         footer p{font-family:'Lora',Georgia,serif;font-size:0.75rem;color:var(--muted)}
         @media(max-width:768px){nav{padding:1rem 1.5rem}.nav-links{display:none}.hero{grid-template-columns:1fr}.hero-left{padding:6rem 1.5rem 3rem}.hero-right{padding:3rem 1.5rem}.stats-bar{gap:2rem;flex-wrap:wrap}.section{padding:4rem 1.5rem}.features-grid{grid-template-columns:1fr}.compare-grid{grid-template-columns:1fr}.cta-section{padding:5rem 1.5rem}footer{flex-direction:column;gap:1rem;text-align:center}}
-        .logo{display:inline-block;white-space:nowrap;line-height:1.15;flex-shrink:0}
         .hero-left,.hero-right,.feature-card,.compare-card{min-width:0}
         .hero-title{line-height:1.12}
         .story-meta{line-height:1.5}
@@ -69,7 +66,7 @@ export default function Home() {
       `}</style>
 
       <nav>
-        <Link href="/" className="logo">WROTE<span>IT</span></Link>
+        <Wordmark />
         <ul className="nav-links">
           <li><Link href="/browse">Browse</Link></li>
           <li><a href="#">Writers</a></li>
@@ -175,7 +172,7 @@ export default function Home() {
       </div>
 
       <footer>
-        <Link href="/" className="logo" style={{fontSize:'1.1rem'}}>WROTE<span style={{color:'#c0392b'}}>IT</span></Link>
+        <Wordmark variant="footer" />
         <p>© 2025 Wroteit. Built for writers.</p>
         <p>Flat 10% fee · Fair for creators</p>
       </footer>

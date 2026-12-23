@@ -1,4 +1,5 @@
 'use client';
+import type { Tables } from '@/utils/supabase/database.types';
 import AuthorSupport from '@/components/AuthorSupport';
 import { useEffect, useState } from 'react';
 import { createClient } from '@/utils/supabase/client';
@@ -13,8 +14,8 @@ export default function ProfilePage() {
   const [bio,setBio]=useState('');
   const [message,setMessage]=useState('');
   const [saving,setSaving]=useState(false);
-  const [profile, setProfile] = useState<any>(null);
-  const [stories, setStories] = useState<any[]>([]);
+  const [profile, setProfile] = useState<Pick<Tables<'profiles'>, 'username' | 'bio' | 'author_enabled'> | null>(null);
+  const [stories, setStories] = useState<Pick<Tables<'stories'>, 'id' | 'title' | 'genre'>[]>([]);
 
   useEffect(() => {
     let active=true;
@@ -22,8 +23,8 @@ export default function ProfilePage() {
     const load = async () => {
       const supabase = createClient();
       const {data:{user}}=await supabase.auth.getUser();
-      const { data: p } = await supabase.from('profiles').select('*').eq('id', params.id).single();
-      const { data: s } = await supabase.from('stories').select('*').eq('author_id', params.id);
+      const { data: p } = await supabase.from('profiles').select('username,bio,author_enabled').eq('id', params.id).single();
+      const { data: s } = await supabase.from('stories').select('id,title,genre').eq('author_id', params.id);
       if(active){setProfile(p); setStories(s || []);setOwn(user?.id===params.id);setPen(p?.username??'');setBio(p?.bio??'');setLoading(false);}
     };
     void load();
@@ -36,7 +37,7 @@ export default function ProfilePage() {
     try{
       const db=createClient();const {data:{user}}=await db.auth.getUser();
       if(user?.id!==params.id)throw new Error('Not authorized.');
-      const {data,error}=await db.from('profiles').update({username:pen.trim(),bio:bio.trim()}).eq('id',user.id).select('id,username,bio,avatar_url,author_enabled').single();
+      const {data,error}=await db.from('profiles').update({username:pen.trim(),bio:bio.trim()}).eq('id',user.id).select('username,bio,author_enabled').single();
       if(error||!data)throw new Error(error?.message||'Save failed.');
       setProfile(data);setMessage('Profile saved.');
     }catch(e){setMessage(e instanceof Error?e.message:'Save failed.');}

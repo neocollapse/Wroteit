@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
+import Wordmark from '@/components/Wordmark';
 
 export default function AuthPage() {
   const [email, setEmail] = useState('');
@@ -42,9 +42,7 @@ export default function AuthPage() {
 
   return (
     <main style={{ background: '#0a0a0a', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
-      <Link href="/" style={{ fontFamily: 'Syne, sans-serif', fontSize: '1.8rem', fontWeight: 800, color: '#f0ece4', textDecoration: 'none', marginBottom: '2rem', letterSpacing: '-1px' }}>
-        Wrote<span style={{ color: '#c0392b' }}>it</span>
-      </Link>
+      <Wordmark variant="auth" />
 
       <div style={{ background: '#141414', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '16px', padding: '2.2rem', width: '100%', maxWidth: '420px' }}>
         <h2 style={{ fontFamily: 'Lora, Georgia, serif', fontSize: '1.1rem', fontWeight:600, color: '#f0ece4', marginBottom: '0.3rem' }}>

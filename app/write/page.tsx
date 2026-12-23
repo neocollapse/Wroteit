@@ -1,4 +1,6 @@
 'use client';
+import type { User } from '@supabase/supabase-js';
+import Image from 'next/image';
 import { useState, useEffect, useRef } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import { useRouter } from 'next/navigation';
@@ -8,7 +10,7 @@ export default function WritePage() {
   const [description, setDescription] = useState('');
   const [genre, setGenre] = useState('');
   const [saving, setSaving] = useState(false);
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [coverFile, setCoverFile] = useState<File | null>(null);
   const [coverPreview, setCoverPreview] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -26,7 +28,11 @@ export default function WritePage() {
       }
     };
     getUser();
-  }, []);
+  }, [router]);
+
+  useEffect(() => {
+    if (coverPreview) return () => URL.revokeObjectURL(coverPreview);
+  }, [coverPreview]);
 
   const handleCoverChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -86,7 +92,7 @@ export default function WritePage() {
           onMouseLeave={e=>(e.currentTarget.style.borderColor='rgba(255,255,255,0.1)')}
         >
           {coverPreview
-            ? <img src={coverPreview} alt="Cover" style={{width:'100%',height:'100%',objectFit:'cover'}} />
+            ? <Image src={coverPreview} alt="Cover" fill unoptimized style={{objectFit:'cover'}} />
             : <>
                 <span style={{fontSize:'2rem',marginBottom:'0.5rem'}}>📖</span>
                 <span style={{fontFamily:'Lora, Georgia, serif',fontSize:'0.65rem',color:'#6a6460',textAlign:'center',padding:'0 0.5rem'}}>Upload Cover</span>
